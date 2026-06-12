@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>길교회 주울림찬양팀 찬양목록</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="shortcut icon" href="./img/gil-church.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>길교회 주울림찬양팀 찬양목록</h1>
+        <p>
+          길교회 주울림찬양팀 찬양목록을 제공함으로 언제 찬양을 하였는지 바르게 확인하실 수
+          있습니다.
+        </p>
+      </header>
+
+      <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="곡 제목 검색..." />
+        <select id="serviceFilter">
+          <option value="">예배</option>
+          <option value="주일예배">주일예배</option>
+          <option value="금요기도회">금요기도회</option>
+        </select>
+        <button onclick="loadData()">새로고침</button>
+      </div>
+
+      <div class="count" id="countLabel"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 110px">날짜</th>
+            <th style="width: 90px">예배</th>
+            <th>곡 제목</th>
+            <th style="width: 80px">링크</th>
+          </tr>
+        </thead>
+        <tbody id="songList">
+          <tr>
+            <td colspan="4" class="loading">불러오는 중...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>
