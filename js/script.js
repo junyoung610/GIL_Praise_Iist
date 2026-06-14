@@ -102,7 +102,9 @@ function render(songs) {
     listEl.innerHTML = '<tr><td colspan="4" class="empty">조건에 맞는 찬양이 없습니다.</td></tr>';
     return;
   }
-  const sorted = [...songs].sort((a, b) => b.date.localeCompare(a.date));
+  // 날짜 객체로 변환하여 정확하게 최신순(내림차순) 정렬 적용
+  const sorted = [...songs].sort((a, b) => new Date(b.date) - new Date(a.date));
+
   listEl.innerHTML = sorted
     .map(
       (song) => `<tr>
